@@ -44,6 +44,7 @@ func (instance *Instance) GetStatus() (result *postgres.PostgresqlStatus, err er
 		InstanceManagerVersion: versions.Version,
 		MightBeUnavailable:     instance.MightBeUnavailable(),
 		SystemID:               instance.GetSystemID(),
+		IsWritePathStalled:     instance.WritePath.Stalled(),
 	}
 
 	// this deferred function may override the error returned. Take extra care.
